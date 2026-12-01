@@ -30,6 +30,8 @@ def main():
     # One word, letters only, inside the 1-20 character gate.
     if not WORD.isalpha():
         return fail("entry must be letters only")
+    if not WORD.isascii():
+        return fail("entry must be ASCII letters")
     if any(ch.isspace() for ch in WORD):
         return fail("entry must be exactly one word")
     if not 1 <= len(WORD) <= 20:
